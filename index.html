@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortex — проверка JSON</title>
+<style>
+* { box-sizing: border-box }
+body { background:#151d20; color:#e4f2ee; font:1rem/1.6 system-ui,sans-serif; margin:0 }
+main { max-width:64rem; margin:4rem auto; padding:0 1.25rem }
+h1 { color:#9cf4c6; font-size:clamp(3rem,8vw,6rem); line-height:1; margin:0 }
+label { display:block; margin-bottom:.5rem }
+textarea { width:100%; min-height:18rem; padding:1rem; color:inherit; background:#202d30; border:1px solid #6c8881; border-radius:.5rem; font:1rem/1.5 monospace }
+button { background:#9cf4c6; color:#14241c; border:0; border-radius:.4rem; padding:.6rem 1rem; font:inherit; cursor:pointer }
+:focus-visible { outline:2px solid #aae6ff; outline-offset:3px }
+</style>
+<main>
+  <h1>Fortex</h1>
+  <h2>Проверка JSON</h2>
+  <p>Проверьте синтаксис JSON. Введённые данные обрабатываются в браузере.</p>
+  <label for="json">Текст JSON</label>
+  <textarea id="json" spellcheck="false" aria-describedby="result">{"project":"Fortex"}</textarea>
+  <button type="button" id="check">Проверить</button>
+  <p role="status" id="result"></p>
+</main>
+<script>
+const editor = document.querySelector('#json');
+const result = document.querySelector('#result');
+editor.addEventListener('input', () => { result.textContent = ''; });
+document.querySelector('#check').addEventListener('click', () => {
+  try {
+    JSON.parse(editor.value);
+    result.textContent = 'JSON корректен.';
+  } catch (error) {
+    result.textContent = 'Ошибка в JSON. ' + error.message;
+  }
+});
+</script>
+</html>
